@@ -11,22 +11,16 @@ include_directories(
   ${robotis_device_INCLUDE_DIRS}
 )
 
-add_library(${PROJECT_NAME}
+add_library(${PROJECT_NAME} INTERFACE
   include/${PROJECT_NAME}/motion_module.h
   include/${PROJECT_NAME}/sensor_module.h
   include/${PROJECT_NAME}/singleton.h
 )
 set_target_properties(${PROJECT_NAME} PROPERTIES LINKER_LANGUAGE CXX)
 
-ament_target_dependencies(${PROJECT_NAME}
+ament_target_dependencies(${PROJECT_NAME} INTERFACE
   rclcpp
   robotis_device
-)
-
-install(TARGETS ${PROJECT_NAME}
-  ARCHIVE DESTINATION lib
-  LIBRARY DESTINATION lib
-  RUNTIME DESTINATION bin
 )
 
 install(DIRECTORY include/${PROJECT_NAME}/
