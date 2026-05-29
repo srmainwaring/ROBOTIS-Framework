@@ -21,6 +21,12 @@
  *      Author: zerom
  */
 
+#ifdef __APPLE__
+#include <unistd.h>
+#include <chrono>
+#include <thread>
+#endif
+
 #include <yaml-cpp/yaml.h>
 #include "robotis_controller/robotis_controller.h"
 #include <ament_index_cpp/get_package_share_directory.hpp>
@@ -712,7 +718,12 @@ void *RobotisController::timerThread(void *param)
       next_time.tv_nsec = (curr_time.tv_nsec + 3000000) % 1000000000;
     }
 
+#ifdef __APPLE__
+    // @todo check that desired delay is actually 3ms 
+    std::this_thread::sleep_for(std::chrono::milliseconds(3));
+#else
     clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &next_time, NULL);
+#endif
   }
   return 0;
 }
